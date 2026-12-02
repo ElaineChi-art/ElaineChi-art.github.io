@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 17:05 UTC",
+ "updated": "2026-12-02 22:28 UTC",
  "count": 12,
  "jobs": [
   {
@@ -13,18 +13,6 @@
     "intern",
     "實習生",
     "實習生／工讀生"
-   ]
-  },
-  {
-   "title": "Web3 Internship- Software Engineering Intern, OneSavieLab",
-   "company": "AIFT",
-   "salary": "NT$ 200 - 200 (時薪)",
-   "location": "臺北市",
-   "url": "https://www.yourator.co/companies/aift/jobs/32816",
-   "tags": [
-    "intern",
-    "web3",
-    "developer"
    ]
   },
   {
@@ -47,6 +35,18 @@
    "location": "臺北市",
    "url": "https://www.yourator.co/companies/8d8a33fc/jobs/47374",
    "tags": []
+  },
+  {
+   "title": "Web3 Internship- Software Engineering Intern, OneSavieLab",
+   "company": "AIFT",
+   "salary": "NT$ 200 - 200 (時薪)",
+   "location": "臺北市",
+   "url": "https://www.yourator.co/companies/aift/jobs/32816",
+   "tags": [
+    "intern",
+    "web3",
+    "developer"
+   ]
   },
   {
    "title": "【實習】 iOS 軟體工程師",
