@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 22:28 UTC",
+ "updated": "2026-12-04 01:48 UTC",
  "count": 12,
  "jobs": [
   {
@@ -87,6 +87,18 @@
    ]
   },
   {
+   "title": "AI 資安分析實習生 AI Security Intern",
+   "company": "AIFT",
+   "salary": "NT$ 210 - 210 (時薪)",
+   "location": "臺北市",
+   "url": "https://www.yourator.co/companies/aift/jobs/49672",
+   "tags": [
+    "Research",
+    "AI Security",
+    "Global Team"
+   ]
+  },
+  {
    "title": "Quantitative Research Intern 量化研究實習生 ",
    "company": "SuDo Research Labs（蘇度科技有限公司）",
    "salary": "NT$ 300 - 700 (時薪)",
@@ -135,14 +147,6 @@
     "CRM",
     "Salesforce"
    ]
-  },
-  {
-   "title": "(Intern) นักศึกษาฝึกงานฝ่ายบริหารธุรกิจ (เน้น AI & Business Development)",
-   "company": "GliaCloud",
-   "salary": "NT$ 200 - 200 (時薪)",
-   "location": "臺北市",
-   "url": "https://www.yourator.co/companies/GliaCloud/jobs/47285",
-   "tags": []
   }
  ]
 }
