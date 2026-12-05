@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 01:48 UTC",
+ "updated": "2026-12-05 08:51 UTC",
  "count": 12,
  "jobs": [
   {
@@ -27,14 +27,6 @@
     "CRM",
     "Salesforce"
    ]
-  },
-  {
-   "title": "[實習生專區]-專案系統開發實習生｜完整培訓＋實務經驗＋優先轉正機會",
-   "company": "人工智能股份有限公司",
-   "salary": "NT$ 200 -  (時薪)",
-   "location": "臺北市",
-   "url": "https://www.yourator.co/companies/8d8a33fc/jobs/47374",
-   "tags": []
   },
   {
    "title": "Web3 Internship- Software Engineering Intern, OneSavieLab",
@@ -147,6 +139,14 @@
     "CRM",
     "Salesforce"
    ]
+  },
+  {
+   "title": "(Intern) นักศึกษาฝึกงานฝ่ายบริหารธุรกิจ (เน้น AI & Business Development)",
+   "company": "GliaCloud",
+   "salary": "NT$ 200 - 200 (時薪)",
+   "location": "臺北市",
+   "url": "https://www.yourator.co/companies/GliaCloud/jobs/47285",
+   "tags": []
   }
  ]
 }
