@@ -100,7 +100,14 @@ function renderSide(){
   el.innerHTML = h;
   $('#orgName').textContent = S.org.name || '（尚未設定組織）';
 }
-function go(v){ view = v; location.hash = v; renderSide(); render(); window.scrollTo(0,0); }
+function go(v){ view = v; location.hash = v; renderSide(); render(); toggleMenu(false); window.scrollTo(0,0); }
+/* 手機上章節選單預設收起，點「章節選單」才展開，選完自動收起 */
+function toggleMenu(open){
+  const side = $('#side'), btn = $('#menuBtn'); if(!side || !btn) return;
+  const on = open === undefined ? !side.classList.contains('open') : open;
+  side.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  btn.textContent = on ? '✕ 收起章節選單' : '☰ 章節選單';
+}
 window.addEventListener('hashchange', () => { const v = location.hash.replace('#',''); if(v && v!==view){ view=v; renderSide(); render(); } });
 
 function render(){
@@ -270,7 +277,7 @@ function vDash(){
   const ipStage = {}; S.ip.forEach(i=>ipStage[i.stage]=(ipStage[i.stage]||0)+1);
   const overdue = S.ncs.filter(n=>n.due&&n.due<today()&&!/已完成|已驗證/.test(n.status));
   return hdr('創新治理 × 公司治理','🏛 治理儀表板',`${S.org.name?esc(S.org.name)+' · ':''}最高管理者一眼看：系統建置到哪、風險在哪、智財在哪個階段、董事會要的東西備齊了沒。`) +
-  (S.org.name?'':`<div class="card" style="border-color:#f0d68a;background:#fffbea"><b>還沒有組織資料。</b> 到 <a href="#org" onclick="go('org')">🧭 範圍・願景・創新意圖</a> 開始建置，或到 <a href="#settings" onclick="go('settings')">⚙️ 設定</a> 載入示範組織（音樂 NFT 授權平台）。</div>`) +
+  (S.org.name?'':`<div class="card" style="border-color:#f0d68a;background:#fffbea"><p style="margin-bottom:8px"><b>這是給要建立創新治理與智財管理制度的公司法務、智財或治理人員用的工具。</b>照 ISO 協調架構第 4 到 10 章一步一步填，最後產出董事會報告與 ESG S-10 智財管理對照。資料只存在這台瀏覽器。</p><p style="margin-bottom:10px">目前還沒有組織資料，下面的數字都是 0。可以先載入一家虛構的示範公司（音樂 NFT 授權平台），看填滿之後的樣子；也可以到 <a href="#org" onclick="go('org')">🧭 範圍・願景・創新意圖</a> 從自己的組織開始填。</p><button class="btn g" onclick="loadDemo()">🎼 先看示範組織</button></div>`) +
   `<div class="pdca"><div class="q P"><h4>PLAN</h4><div class="n">${pd('P')}%</div><div class="s">4 組織全景・5 領導・6 規劃</div></div><div class="q D"><h4>DO</h4><div class="n">${pd('D')}%</div><div class="s">7 支援・8 運作</div></div><div class="q C"><h4>CHECK</h4><div class="n">${pd('C')}%</div><div class="s">9 績效評估</div></div><div class="q A"><h4>ACT</h4><div class="n">${pd('A')}%</div><div class="s">10 改善</div></div></div>
   <div class="grid2" style="margin-top:16px"><div class="card"><h3>系統建置完成度 <span class="pill gold">${all}%</span></h3>${comp.map(c=>`<div style="display:flex;justify-content:space-between;font-size:13px"><span>${c.n}</span><span>${c.p}%</span></div><div class="prog"><i style="width:${c.p}%"></i></div>`).join('')}</div>
   <div class="card"><h3>ESG 評鑑 S-10 智財管理 <span class="pill ${s10n>=7?'ok':s10n>=4?'warn':'bad'}">${s10n}/8</span></h3>${s10.map(x=>`<div class="chk" style="padding:5px 0"><span style="width:18px">${x[1]?'✅':'⬜️'}</span><div style="font-size:13px">${x[0]}</div></div>`).join('')}<div class="hint" style="margin-top:8px">S-12 資通安全 → 待 ISMS 模組（第 8–9 堂）</div></div></div>
