@@ -324,6 +324,7 @@ function calcDep(){
   const labor=+document.getElementById('d-labor').value||0;
   const age=Math.ceil(+document.getElementById('d-age').value||0);
   const life=+document.getElementById('d-life').value;
+  if(parts<0||labor<0||age<0){document.getElementById('d-out').innerHTML='零件費用、工資、車齡都要填 0 或正數。';return;}
   const rate=1/(life+1);
   let remain=1-rate*Math.min(age,life);
   const floor=1/(life+1);
@@ -335,7 +336,11 @@ function calcDep(){
 function calcSum(){
   const ids=['s-car','s-trans','s-med','s-wage','s-care','s-items','s-pain'];
   let sum=0; ids.forEach(i=>sum+=(+document.getElementById(i).value||0));
-  const fault=(+document.getElementById('s-fault').value||0)/100;
+  const neg=ids.concat(['s-cali']).filter(i=>(+document.getElementById(i).value||0)<0);
+  if(neg.length){document.getElementById('s-out').innerHTML='有欄位填了負數：'+neg.map(i=>document.querySelector('label[for="'+i+'"]').textContent).join('、')+'。金額請填 0 或正數。';return;}
+  const fp=+document.getElementById('s-fault').value||0;
+  if(fp<0||fp>100){document.getElementById('s-out').innerHTML='「我方過失比例」要填 0 到 100 之間的數字（例如對方全責填 0，雙方各半填 50）。';return;}
+  const fault=fp/100;
   const cali=+document.getElementById('s-cali').value||0;
   const afterFault=sum*(1-fault);
   const final=Math.max(0,Math.round(afterFault-cali));
