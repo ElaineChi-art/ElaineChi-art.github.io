@@ -175,7 +175,7 @@ function renderHUD(){
     `<span class="chip">🐢養成 <b>${F.raised}</b>${nt?`（再 ${nt.f-F.raised} 升級）`:""}</span>`+
     `<span class="chip">🐟 <b>${F.food}</b></span><span class="chip">💧 <b>${F.water}</b></span>`+
     `<span class="chip">🐚 <b>${F.pearls}</b></span><span class="chip">🔥<b>${streakDays()}</b></span>`+
-    `<span class="chip">⏱一試<b>${daysTo(EXAM)}</b></span>`;
+    (daysTo(EXAM)>0?`<span class="chip">⏱一試<b>${daysTo(EXAM)}</b></span>`:"");
   document.getElementById("tankcap").textContent="🐢 缸內 "+F.tank.length+" / "+t.cap+" 隻";
 }
 function renderSlots(){

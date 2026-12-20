@@ -115,8 +115,8 @@ let curSec = "全部";          // 全部/刑事組/公法組/民事組/商事�
 let curKey = null, search = "";
 
 function daysTo(d){return Math.max(0,Math.ceil((new Date(d)-new Date())/86400000));}
-d1.textContent = daysTo("2026-08-01")+"天";
-d2.textContent = daysTo("2026-08-08")+"天";
+/* 考試日已過就隱藏倒數 */
+[[d1,"2026-08-01"],[d2,"2026-08-08"]].forEach(([el,dt])=>{const n=daysTo(dt); if(n<=0) el.parentElement.style.display="none"; else el.textContent=n+"天";});
 
 const years = [...new Set(Q.map(q=>q.year))].sort();
 const secOrder = ["刑事組","公法組","民事組","商事組"];

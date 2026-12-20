@@ -546,6 +546,7 @@ function phaseOf(date){const toSL=between(date,SL_EXAM);
   if(toSL>13)return{name:"打地基·廣度",c:"#7fe0cf",target:40};
   if(toSL>6)return{name:"循環強化·刷題",c:"#ffd86b",target:60};
   if(toSL>0)return{name:"最後衝刺·心態",c:"#ff9e8a",target:40};
+  if(between(date,MJ_EXAM)<0)return{name:"平時練習",c:"#7fb5ff",target:20};
   return{name:"調查局衝刺週",c:"#7fb5ff",target:50};
 }
 
@@ -701,7 +702,10 @@ function finishETA(bs,target){
 
 /* ===== 首頁渲染 ===== */
 let viewDate=new Date();
+const EXAM_OVER=daysTo(MJ_EXAM)<0;   // 2026 年兩場考試都已結束
 function renderCountdown(){const sl=Math.max(0,daysTo(SL_EXAM)),mj=Math.max(0,daysTo(MJ_EXAM));
+  if(EXAM_OVER){document.getElementById("cds").innerHTML=`<div class="card" style="text-align:left;font-size:14px;line-height:1.8">2026 年司律一試（8/1）與調查局筆試（8/8）都已結束。下面的機器人出題照常可用，當作平時練習；每日題數不再倒推考試日，考前衝刺總表收起來保留。</div>`;
+    const fp=document.getElementById("fpCard"); if(fp) fp.style.display="none"; return;}
   document.getElementById("cds").innerHTML=
    `<div class="cd pri"><div class="lab">🎯 司法官律師 一試</div><div class="big">${sl}<b> 天</b></div><div class="date">2026/8/1（六）</div></div>
     <div class="cd sec"><div class="lab">🕵️ 調查局 筆試</div><div class="big">${mj}<b> 天</b></div><div class="date">2026/8/8（六）</div></div>`;}
@@ -714,12 +718,12 @@ function renderLaunch(){
   const bs=bankStats();
   const done=isToday?todayDone():0;
   const setR=roundsSet();                                   // 你自己設定的每日輪數（0=自動）
-  const target=ph.exam?0:(setR?setR*15:Math.max(bs.perDay,20));
+  const target=ph.exam?0:(setR?setR*15:(EXAM_OVER?20:Math.max(bs.perDay,20)));
   renderRoundRow();
   document.getElementById("lBar").style.width=(ph.exam?100:Math.min(100,done/target*100))+"%";
   document.getElementById("lNum").textContent=ph.exam?"今天是考試日，深呼吸，你準備過了 💪":`今天目標 約 ${target} 題（${Math.ceil(target/18)} 輪）· 已完成 ${done} 題`;
   const pe2=document.getElementById("lPace");
-  if(ph.exam){pe2.style.display="none";}
+  if(ph.exam||EXAM_OVER){pe2.style.display="none";}
   else{pe2.style.display="block";
     const onTrack=done>=target;
     pe2.innerHTML=`📊 <b>題庫已掃 ${bs.pct}%</b>（${bs.covered}/${bs.total} 題）· 距 8/1 還 ${bs.dToSL} 天<br>`+

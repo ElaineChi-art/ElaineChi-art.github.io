@@ -27,6 +27,7 @@
   #topbar2 .brand{font-weight:bold;color:#dcd2ff;flex:none}
   #topbar2 .cd b{color:#ffd86b;margin:0 3px}
   #topbar2 #today.hit{color:#7CFFB0}
+  #topbar2 a:not(#farmlink){flex:none;color:#9ec5ff;text-decoration:none;font-weight:600}
   #farmlink{flex:none;margin-left:auto;background:linear-gradient(135deg,#6a5acd,#4a9d5b);color:#fff;font-weight:bold;text-decoration:none;font-size:12.5px;padding:5px 12px;border-radius:14px;white-space:nowrap}
   .count b{font-size:21px;color:var(--gold);display:block}
   .sched{background:#11151c;border-bottom:1px solid var(--line);padding:6px 18px;font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
@@ -352,6 +353,16 @@
     background:#2a1f0c;border:1px solid var(--gold);color:#ffe7a8;font-size:14px;font-weight:bold;
     padding:10px 18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s}
   #t-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ===== 手機版（窄螢幕／觸控） ===== */
+  @media (max-width:600px){
+    .modebar{flex-wrap:wrap;border-radius:16px}
+    .controls{padding:9px 12px}
+    #detail{padding:20px 16px 90px}
+    .stem{font-size:19px}
+    #list{width:86vw}
+    #timer{right:10px;bottom:10px}
+  }
+  @media (hover:none){ #ctrl-tab .ctrl-hint{display:none} }
 </style>
 </head>
 <body>
@@ -364,7 +375,7 @@
 </nav>
 <div id="topbar2">
   <span class="brand">📚 一試複習</span>
-  <span class="cd">⏱ 一試倒數<b id="d1">–</b>　<span class="d2w">調查局<b id="d2">–</b>　</span>📅 今日<b id="today">0</b>/<span id="goalN">50</span>題　🔥 連<b id="streakN">0</b>天　✅ 已懂<b id="prog">0</b></span>
+  <span class="cd"><span id="cdw">⏱ 一試倒數<b id="d1">–</b>　</span><span class="d2w">調查局<b id="d2">–</b>　</span>📅 今日<b id="today">0</b>題　<span id="streakw">🔥 連<b id="streakN">0</b>天　</span>✅ 已懂<b id="prog">0</b></span>
   <a id="mobanlink" href="moban.html">📐 爭點答題模板</a>
   <a id="nidalink" href="nida.html">✍️ 題型擬答（行政法・民訴・多益）</a>
   <a id="graphlink" href="graph.html">🕸️ 考點關聯圖</a>
@@ -413,7 +424,7 @@
   <div id="sprintbar"></div>
   <div id="list-tab">☰&nbsp;題目清單</div>
   <div id="list"></div>
-  <div id="detail"><div class="empty">滑到左邊「☰ 題目清單」選一題，或用題目下方的 上一題／下一題</div></div>
+  <div id="detail"><div class="empty"><div style="color:#e6e6e6;font-size:19px;font-weight:bold;line-height:1.7;margin-bottom:10px">司法官・律師第一試 109–114 年歷屆試題，依考試當天四節的順序排好，每題附官方答案與詳解。</div><button id="startFirst" style="background:var(--grad);color:#fff;border:none;border-radius:999px;padding:11px 26px;font-size:17px;font-weight:bold;font-family:inherit;cursor:pointer">從第 1 題開始</button><div id="emptyHint" style="margin-top:14px;font-size:15px">也可以從左邊的「☰ 題目清單」挑題，或用題目下方的上一題、下一題切換。</div></div></div>
 </div>
 
 <div id="summary"></div>
@@ -468,7 +479,9 @@ let curKey = null, search = "";
 let activeQ = null;   // 計時器要標記的「目前這一題」，不分模式（逐題/衝刺/考點統整開的題都算）
 
 function daysTo(d){return Math.max(0,Math.ceil((new Date(d)-new Date())/86400000));}
-d1.textContent = daysTo("2026-08-01")+"天";
+/* 考試日已過就不顯示倒數（避免一直顯示 0 天） */
+function setCd(el,wrap,date){const n=daysTo(date); if(n<=0){document.getElementById(wrap).style.display="none";} else el.textContent=n+"天";}
+setCd(d1,"cdw","2026-08-01");
 
 /* ===== 每日進度：記錄今天複習了哪些題、連續幾天 ===== */
 const DLS="sjg_daily_v1", GOAL=50;
@@ -489,9 +502,9 @@ function streakDays(){
 function updateDaily(){
   const n=(daily[dstr(new Date())]||[]).length;
   const te=document.getElementById("today"); if(te){ te.textContent=n; te.classList.toggle("hit",n>=GOAL); }
-  const se=document.getElementById("streakN"); if(se) se.textContent=streakDays();
+  const se=document.getElementById("streakN"); if(se){ const k=streakDays(); se.textContent=k; document.getElementById("streakw").style.display=k>0?"":"none"; }
 }
-d2.textContent = daysTo("2026-08-08")+"天";
+document.querySelector(".d2w").id="d2w"; setCd(d2,"d2w","2026-08-08");
 
 const years = [...new Set(Q.map(q=>q.year))].sort();
 const secOrder = ["刑事組","公法組","民事組","商事組"];
@@ -1263,6 +1276,11 @@ function tSetPreset(s,el){ tTotal=s; tLeft=s; tPause();
 document.querySelectorAll(".tp").forEach(b=>b.onclick=()=>tSetPreset(+b.dataset.s,b));
 document.getElementById("t-start").onclick=()=>{ tRunning?tPause():tStart(); };
 document.getElementById("t-reset").onclick=tReset;
+/* 首屏按鈕：直接開第一題；手機預設把計時器收小，避免擋住題目 */
+(function(){const b=document.getElementById("startFirst"); if(b) b.onclick=()=>{const it=filtered(); if(it.length) showQ(keyOf(it[0]));};
+  if(matchMedia("(max-width:600px)").matches) document.getElementById("timer").classList.add("collapsed");
+  if(matchMedia("(hover:none)").matches){const h=document.getElementById("emptyHint"); if(h) h.textContent="也可以點左邊的「☰ 題目清單」挑題，或用題目下方的上一題、下一題切換。";}
+})();
 document.getElementById("timer-min").onclick=()=>document.getElementById("timer").classList.toggle("collapsed");
 document.getElementById("timer-disp").onclick=()=>{ if(document.getElementById("timer").classList.contains("collapsed")) document.getElementById("timer").classList.remove("collapsed"); };
 function tAutoRestart(){ const cb=document.getElementById("t-auto");
