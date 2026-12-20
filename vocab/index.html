@@ -666,7 +666,7 @@
 
 <script>
 /* ============ auto-update (所有人開著就會自動更新到最新版) ============ */
-const APP_VERSION='90';
+const APP_VERSION='91';
 async function checkUpdate(){
   try{
     const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});
@@ -1562,7 +1562,16 @@ function entriesOfDate(d){ const w=(DB[d]||{}).words||{};
 function heroDate(){               /* 今天有排程就今天，否則抓下一個有字的日子 */
   const t=today(); if(DB[t]&&Object.keys(DB[t].words||{}).length) return t;
   const up=allDates().filter(d=>d>t); if(up.length) return up[0];
-  return allDates().slice(-1)[0]||''; }
+  /* 排程都過了：依今天日期在既有情境間輪替，每天換一個，不會停在第一天 */
+  const asc=allDates().slice().reverse(); if(!asc.length) return '';
+  const [y0,m0,d0]=asc[0].split('-'), [y1,m1,d1]=t.split('-');
+  const gap=Math.round((new Date(+y1,+m1-1,+d1)-new Date(+y0,+m0-1,+d0))/86400000);
+  return asc[((gap%asc.length)+asc.length)%asc.length]; }
+function heroRound(d){              /* 第幾輪複習（排程已結束時才用） */
+  const asc=allDates().slice().reverse(); if(!asc.length||d>=today()) return 0;
+  const [y0,m0,d0]=asc[0].split('-'), [y1,m1,d1]=today().split('-');
+  const gap=Math.round((new Date(+y1,+m1-1,+d1)-new Date(+y0,+m0-1,+d0))/86400000);
+  return Math.floor(gap/asc.length)+1; }
 function zoneCount(es){ const c={new:0,weak:0,mid:0,strong:0};
   es.forEach(e=>{ const k=levelOf(e.rec).k; if(k in c) c[k]++; }); return c; }
 function kindCount(es){ const cnt={}, un={};          /* countable 才算進單字量 */
@@ -1595,7 +1604,8 @@ function renderHero(){
   const due=duePool().length, wrong=wrongPool().length, wk=weekPool().length;
   const left=es.filter(e=>untouched(e.rec)).length;   /* 今天還沒練過幾項 */
   const [Y,M,D]=d.split('-'); const dow=DOW[new Date(+Y,+M-1,+D).getDay()];
-  const when = d===today() ? '今天' : (d>today()? '下一輪':'最後一輪');
+  const rd=heroRound(d);
+  const when = d===today() ? '今天' : (d>today()? '下一輪':'今天輪到第 '+rd+' 輪複習：原排程');
   const chip=(lab,n,col,fn)=>`<button class="btn ghost sm" onclick="${fn}" style="flex:none;border-color:${col};color:${col}">${lab} ${n}</button>`;
   body.innerHTML=
    `<div class="sec-h"><span class="sec-n">★</span>今天的任務</div>

@@ -124,7 +124,7 @@ nav button.on{color:var(--gold2)}
 <section id="today" class="wrap">
   <div class="card">
     <h2>今天</h2>
-    <label class="tiny" style="display:block;margin:2px 0 4px;color:var(--dim)">攻略情境（21 個多益場景）</label>
+    <label class="tiny" id="deckLab" style="display:block;margin:2px 0 4px;color:var(--dim)">攻略情境</label>
     <select id="deckSel" onchange="setDeck(this.value)" style="width:100%;background:#131a29;color:var(--gold2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;margin-bottom:10px"></select>
     <div class="muted" id="todayLine">載入中…</div>
     <div class="quote" id="anchor">You have no choice — 990 不是天才才拿得到，是每天沒斷過的人拿到的。</div>
@@ -272,6 +272,7 @@ function fillDeckSel(){
   let html=`<option value="__all__">全部依順序（${WORDS.length} 字）</option>`;
   DECKS.forEach((d,i)=>{html+=`<option value="${d}">${String(i+1).padStart(2,'0')}. ${d}（${done(d)}/${cnt(d)}）</option>`});
   sel.innerHTML=html;sel.value=curDeck();
+  const lab=document.getElementById('deckLab');if(lab)lab.textContent=`攻略情境（共 ${DECKS.length} 組主題與場景，也可以全部依順序）`;
 }
 const INTERVAL=[0,1,2,4,7,15,30,60]; // days by level
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
