@@ -229,10 +229,10 @@
   <div class="calc">
     <h3>① 車損折舊試算（平均法）</h3>
     <div class="row">
-      <div><label>零件費用（元）</label><input type="number" id="d-parts" value="100000"></div>
-      <div><label>工資／烤漆費用（元，不折舊）</label><input type="number" id="d-labor" value="30000"></div>
-      <div><label>車齡（年，未滿一年進位）</label><input type="number" id="d-age" value="3" step="0.5"></div>
-      <div><label>車種耐用年數</label><select id="d-life"><option value="5">自用小客車 5 年</option><option value="4">營業用車 4 年</option><option value="3">機車 3 年</option></select></div>
+      <div><label for="d-parts">零件費用（元）</label><input type="number" id="d-parts" value="100000"></div>
+      <div><label for="d-labor">工資／烤漆費用（元，不折舊）</label><input type="number" id="d-labor" value="30000"></div>
+      <div><label for="d-age">車齡（年，未滿一年進位）</label><input type="number" id="d-age" value="3" step="0.5"></div>
+      <div><label for="d-life">車種耐用年數</label><select id="d-life"><option value="5">自用小客車 5 年</option><option value="4">營業用車 4 年</option><option value="3">機車 3 年</option></select></div>
     </div>
     <button onclick="calcDep()">計算折舊後求償額</button>
     <div class="result" id="d-out">—</div>
@@ -241,15 +241,15 @@
   <div class="calc" style="margin-top:14px">
     <h3>② 求償總額組合器</h3>
     <div class="row">
-      <div><label>車損（修復費折舊後 或 市價−殘值）</label><input type="number" id="s-car" value="0"></div>
-      <div><label>代步交通費（必要期間）</label><input type="number" id="s-trans" value="0"></div>
-      <div><label>醫療費用（自費部分）</label><input type="number" id="s-med" value="0"></div>
-      <div><label>薪資損失</label><input type="number" id="s-wage" value="0"></div>
-      <div><label>看護費用</label><input type="number" id="s-care" value="0"></div>
-      <div><label>物品損失（折舊後）</label><input type="number" id="s-items" value="0"></div>
-      <div><label>精神慰撫金</label><input type="number" id="s-pain" value="0"></div>
-      <div><label>我方過失比例（%）</label><input type="number" id="s-fault" value="0" min="0" max="100"></div>
-      <div><label>已領強制險給付（要扣除）</label><input type="number" id="s-cali" value="0"></div>
+      <div><label for="s-car">車損（修復費折舊後 或 市價−殘值）</label><input type="number" id="s-car" value="0"></div>
+      <div><label for="s-trans">代步交通費（必要期間）</label><input type="number" id="s-trans" value="0"></div>
+      <div><label for="s-med">醫療費用（自費部分）</label><input type="number" id="s-med" value="0"></div>
+      <div><label for="s-wage">薪資損失</label><input type="number" id="s-wage" value="0"></div>
+      <div><label for="s-care">看護費用</label><input type="number" id="s-care" value="0"></div>
+      <div><label for="s-items">物品損失（折舊後）</label><input type="number" id="s-items" value="0"></div>
+      <div><label for="s-pain">精神慰撫金</label><input type="number" id="s-pain" value="0"></div>
+      <div><label for="s-fault">我方過失比例（%）</label><input type="number" id="s-fault" value="0" min="0" max="100"></div>
+      <div><label for="s-cali">已領強制險給付（要扣除）</label><input type="number" id="s-cali" value="0"></div>
     </div>
     <button onclick="calcSum()">計算合理請求額</button>
     <div class="result" id="s-out">—</div>
